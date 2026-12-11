@@ -1,0 +1,10 @@
+data/
+outputs/
+results/
+__pycache__/
+*.parquet
+*.csv
+!config/*.csv
+*.npz
+.DS_Store
+.mpl/
