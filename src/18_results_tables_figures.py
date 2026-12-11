@@ -77,7 +77,7 @@ write("sensitivity", "Sensitivity analyses: difference in sensitivity at the 1\\
       "tab:sens", "lrrrrrr", ["Analysis", "White", "Black", "Hispanic", "Asian", "O/E Black", "Sens. all"], rows,
       "$^{a}$98.75\\% interval crosses the $\\pm$2 point margin (inconclusive). $^{b}$Interval entirely outside the margin. "
       "O/E Black: observed-to-expected ratio for non-Hispanic Black mothers (with / without race). Sens. all: overall sensitivity (\\%) "
-      "of the specification with race. All analyses were run after the test cohorts had been opened.", "\\footnotesize")
+      "of the specification with race. All analyses other than the primary were run after the test cohorts had been opened.", "\\footnotesize")
 
 # Test cohort by group
 rows = []

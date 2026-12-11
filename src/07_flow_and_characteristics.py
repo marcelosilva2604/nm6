@@ -33,3 +33,15 @@ for name, parts in (("development", dev), ("test", test)):
     print(out.sort("births"))
 pl.Config.set_tbl_cols(10)
 print(pl.DataFrame(flow))
+
+# Neonatal deaths removed by each exclusion, applied in order: residence, unknown gestational age, below 22 weeks.
+excluded = []
+for y in range(2016, 2024):
+    t = pl.scan_parquet(ROOT / "data" / "births" / f"births_{y}.parquet")
+    foreign = pl.col("RESTATUS") == "4"
+    unknown = (~ga.is_between(17, 47)).fill_null(True)
+    under = ga.is_between(17, 21).fill_null(False)
+    excluded.append({"year": y, **t.select(deaths_all=death.sum(), foreign=(death & foreign).sum(),
+                                           ga_unknown=(death & ~foreign & unknown).sum(),
+                                           under_22=(death & ~foreign & under).sum()).collect().row(0, named=True)})
+pl.DataFrame(excluded).write_csv(ROOT / "outputs" / "excluded_deaths.csv")
